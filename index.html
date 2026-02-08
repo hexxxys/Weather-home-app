@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 基本 -->
+  <meta charset="utf-8">
+  <title>Weather Home App</title>
+
+  <!-- スマホ最適化 -->
+  <meta name="viewport"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 maximum-scale=1.0,
+                 user-scalable=no">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- iOS用（任意：あると完成度UP） -->
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- p5.js -->
+  <script src="p5.min.js"></script>
+  <script src="sketch.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => {
+          console.log("Service Worker registered");
+        })
+        .catch(err => {
+          console.log("Service Worker registration failed:", err);
+        });
+    }
+  </script>
+</body>
+</html>
